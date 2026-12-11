@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f7f5" />
+  <meta name="description" content="Control sencillo de la economía doméstica" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Casa Clara</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div><p class="eyebrow">ECONOMÍA DEL HOGAR</p><h1>Casa Clara</h1></div>
+      <button class="icon-btn" id="settingsBtn" aria-label="Ajustes">⚙</button>
+    </header>
+
+    <section class="month-row"><button id="prevMonth">‹</button><div><span id="monthLabel"></span><small id="monthHint"></small></div><button id="nextMonth">›</button></section>
+
+    <section class="balance-card">
+      <div class="balance-head"><span>Saldo disponible</span><span class="status-dot">● Todo al día</span></div>
+      <strong id="balance">0,00 €</strong>
+      <div class="balance-meta"><span><i class="income-dot"></i>Ingresos <b id="incomeTotal">0,00 €</b></span><span><i class="expense-dot"></i>Gastos <b id="expenseTotal">0,00 €</b></span></div>
+    </section>
+
+    <section class="quick-actions"><button class="action income" id="addIncome">＋ <span>Ingreso</span></button><button class="action expense" id="addExpense">− <span>Gasto</span></button></section>
+
+    <section class="section-head"><div><p class="eyebrow">MOVIMIENTOS</p><h2>Este mes</h2></div><button class="text-btn" id="reportBtn">Ver informe</button></section>
+    <section id="transactions" class="transactions"></section>
+    <section id="empty" class="empty"><div class="empty-icon">✦</div><h3>Tu casa, bajo control</h3><p>Añade tu primer ingreso o gasto y verás cómo evoluciona tu saldo.</p></section>
+
+    <nav class="bottom-nav"><button class="active">⌂<span>Resumen</span></button><button id="allBtn">≡<span>Movimientos</span></button><button id="exportBtn">⇩<span>Guardar copia</span></button></nav>
+  </main>
+  <dialog id="movementDialog"><form method="dialog" id="movementForm"><button class="close" value="cancel">×</button><p class="eyebrow" id="dialogEyebrow">NUEVO MOVIMIENTO</p><h2 id="dialogTitle">Añadir ingreso</h2><input type="hidden" id="movementType" /><label>Importe (€)<input id="amount" type="number" min="0.01" step="0.01" required placeholder="0,00" inputmode="decimal" /></label><label>Concepto<input id="concept" required maxlength="60" placeholder="Ej. Nómina, supermercado..." /></label><label>Categoría<select id="category"><option>Hogar</option><option>Alimentación</option><option>Transporte</option><option>Ocio</option><option>Salud</option><option>Suscripciones</option><option>Otros</option></select></label><label>Fecha<input id="date" type="date" required /></label><button class="primary" value="default">Guardar movimiento</button></form></dialog>
+  <dialog id="reportDialog"><div class="report"><button class="close" id="closeReport">×</button><p class="eyebrow">INFORME MENSUAL</p><h2 id="reportTitle"></h2><div class="report-grid"><div><small>Ingresado</small><strong id="reportIncome"></strong></div><div><small>Gastado</small><strong id="reportExpense"></strong></div><div><small>Ahorrado</small><strong id="reportSaved"></strong></div></div><h3>Gastos por categoría</h3><div id="categoryBars"></div><button class="primary" id="printReport">Imprimir / PDF</button></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
