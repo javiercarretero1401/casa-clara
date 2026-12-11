@@ -1,2 +1,2 @@
-window.SUPABASE_URL = 'https://llecdnfpoejtdmfkhzwv.supabase.co';
-window.SUPABASE_KEY = 'sb_publishable_lWePbIO-ZbtBUvi4Sf8v6A_KzupXK_R';
+window.SUPABASE_URL = 'PEGA_AQUI_TU_PROJECT_URL';
+window.SUPABASE_KEY = 'PEGA_AQUI_TU_PUBLISHABLE_KEY';
